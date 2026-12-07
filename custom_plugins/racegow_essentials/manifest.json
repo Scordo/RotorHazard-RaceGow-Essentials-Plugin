@@ -1,0 +1,12 @@
+{
+  "domain": "racegow_essentials",
+  "name": "RaceGOW Essentials",
+  "description": "Headset actions with spoken replies and consecutive-lap record announcements for the Run page.",
+  "version": "0.1.0",
+  "required_rhapi_version": "1.13",
+  "author": "Jens Hofmann",
+  "dependencies": [],
+  "license": "MIT",
+  "documentation_uri": null,
+  "zip_filename": null
+}
