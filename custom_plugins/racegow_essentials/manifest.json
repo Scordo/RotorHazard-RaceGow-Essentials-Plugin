@@ -5,8 +5,9 @@
   "version": "0.1.0",
   "required_rhapi_version": "1.13",
   "author": "Jens Hofmann",
+  "author_uri": "https://github.com/Scordo",
+  "documentation_uri": "https://github.com/Scordo/RotorHazard-RaceGow-Essentials-Plugin#readme",
   "dependencies": [],
   "license": "MIT",
-  "documentation_uri": null,
-  "zip_filename": null
+  "license_uri": "https://github.com/Scordo/RotorHazard-RaceGow-Essentials-Plugin/blob/main/LICENSE"
 }
