@@ -104,10 +104,35 @@ $(document).ready(function () {
 		'<circle cx="13.2" cy="18.6" r="0.9" fill="currentColor" stroke="none"/>' +
 		'<line id="rge-headset-slash" x1="3" y1="3" x2="21" y2="21" stroke-width="1.6"/>' +
 		'</svg></button>');
+	// best consecutive time of the event, below the icon; independent of the icon option
+	var $record = $('<div id="rge-record" aria-live="polite" style="' +
+		'text-align:center;font-weight:bold;font-size:1.2em;margin-top:0.3em;display:none">');
+	var showIcon = true;
+	var record = {label: '', time: '', url: null, show: true};
 	// centred in the page flow, between the timer clock and the race control bar
-	var $wrap = $('<div id="rge-headset-wrap" style="display:flex;justify-content:center;margin:0.5em 0">').append($btn);
+	var $wrap = $('<div id="rge-headset-wrap" style="display:flex;flex-direction:column;' +
+		'align-items:center;margin:0.5em 0">').append($btn, $record);
 	var $bar = $('#main_panel .control-set').first();
 	if ($bar.length) { $wrap.insertBefore($bar); } else { $('main').first().prepend($wrap); }
+
+	function updateRecord() {
+		var visible = !!(record.show && record.time);
+		$record.empty();
+		if (visible) {
+			var $time;
+			// a time from a saved race links to its laps on the Marshal page (new tab: keeps headset mode here)
+			if (typeof record.url === 'string' && record.url.indexOf('/marshal?') === 0) {
+				$time = $('<a target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">')
+					.attr('href', record.url);
+			} else {
+				$time = $('<span>');
+			}
+			$record.append($('<span>').text(String(record.label || '') + ' '), $time.text(String(record.time)));
+		}
+		$record.toggle(visible);
+		$btn.toggle(showIcon);
+		$wrap.toggle(showIcon || visible);
+	}
 
 	function updateIndicator() {
 		var label = headsetOn ? t('Headset mode on (click to switch off)')
@@ -347,9 +372,18 @@ $(document).ready(function () {
 	socket.on('rge_actions', function (msg) {
 		actions = (msg && msg.actions) || [];
 		texts = (msg && msg.texts) || {};
-		$wrap.toggle(!msg || msg.show_icon !== false);
+		showIcon = !msg || msg.show_icon !== false;
+		if (msg && msg.record) { record = msg.record; }
+		updateRecord();
 		renderTexts();
 		renderRows();
+	});
+
+	socket.on('rge_record', function (msg) {
+		if (msg) {
+			record = msg;
+			updateRecord();
+		}
 	});
 
 	socket.on('rge_speak', function (msg) {

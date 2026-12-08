@@ -46,6 +46,9 @@ GERMAN = {
         'Audio konnte nicht gestartet werden. Media Control erneut aktivieren.',
     'Announce new consecutive record': 'Neuen Rekord für aufeinanderfolgende Runden ansagen',
     'Show headset icon on Run page': 'Kopfhörer-Symbol auf der Rennadministration-Seite anzeigen',
+    'Show consecutive record on Run page':
+        'Rekord für aufeinanderfolgende Runden auf der Rennadministration-Seite anzeigen',
+    '{} laps:': '{} Runden:',
 }
 
 # Panel strings the browser needs
