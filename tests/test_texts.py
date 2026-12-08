@@ -66,7 +66,7 @@ class TestTexts(unittest.TestCase):
             self.assertIn(key, GERMAN)
 
     def test_all_german_have_same_placeholders(self):
-        self.assertEqual(len(GERMAN), 41)
+        self.assertEqual(len(GERMAN), 43)
         for key, value in GERMAN.items():
             self.assertEqual(key.count('{}'), value.count('{}'), key)
 
@@ -77,6 +77,9 @@ class TestTexts(unittest.TestCase):
                          'Neuen Rekord für aufeinanderfolgende Runden ansagen')
         self.assertEqual(GERMAN['Show headset icon on Run page'],
                          'Kopfhörer-Symbol auf der Rennadministration-Seite anzeigen')
+        self.assertEqual(GERMAN['Show consecutive record on Run page'],
+                         'Rekord für aufeinanderfolgende Runden auf der Rennadministration-Seite anzeigen')
+        self.assertEqual(GERMAN['{} laps:'], '{} Runden:')
         self.assertEqual(GERMAN['Stop and discard'], 'Stoppen und verwerfen')
         self.assertEqual(GERMAN['Stop/discard'], 'Stopp/Verwerfen')
         self.assertEqual(GERMAN['Media control'], 'Media Control')

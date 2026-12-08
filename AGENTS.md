@@ -6,18 +6,19 @@ Guidance for AI coding agents working on **RaceGOW Essentials**, a RotorHazard c
 
 - **Headset actions:** media commands from a Bluetooth headset (or keyboard media keys) on the device showing the RotorHazard **Run** page trigger race actions: start, stop, start/stop, ignore last lap, undo ignore, announce standings. Every action answers with a spoken confirmation or refusal on that device only.
 - **Consecutive record callout:** after each lap, announces a new best consecutive time compared with all saved races of the current event (one RotorHazard event per RaceGOW track), broadcast to all browsers. Can be turned off in Settings.
+- **Record display:** the same best consecutive time (better of current race and saved races) shown centred below the headset icon, broadcast as `rge_record` whenever it changes. Independent of the icon and the callout; own Settings option `rge_show_record`. A time from a saved race links to the Marshal page (`records.marshal_url`, built like RotorHazard's Results page from `consecutives_source` and the race's `start_behavior`).
 - **Languages:** English and German. German when RotorHazard's `UI.currentLanguage` starts with `de`, otherwise English.
 
 ## Layout
 
 - `custom_plugins/racegow_essentials/` – the plugin as RotorHazard loads it (copied into `<data dir>/plugins/`)
   - `__init__.py` – `initialize(rhapi)`: blueprint for `static/`, Run page script, socket handlers, events, Settings option. The **only** place that imports RotorHazard modules (`flask`, `eventmanager`, `RHUI`)
-  - `plugin.py` – `RaceGowPlugin`: socket and event handlers, record callout
+  - `plugin.py` – `RaceGowPlugin`: socket and event handlers, record callout, record display
   - `actions.py` – `Actions`: the six actions, allowed race states, spoken replies
   - `laps.py` – pure lap helpers (ignore, restore, recompute lap times, lap numbers)
   - `records.py` – `RecordTracker`, `best_consecutive`, `format_seconds`
   - `texts.py` – all user-facing strings: English source text → German (`GERMAN`), `UI_KEYS` for the browser panel
-  - `static/racegow_essentials.js` – Run page: panel (Media control checkbox, Action assignments), round headset icon (green/red), Stop and discard button, headset mode (silent audio + Media Session), detect/save bindings in `localStorage`
+  - `static/racegow_essentials.js` – Run page: panel (Media control checkbox, Action assignments), round headset icon (green/red) with the record display below it, Stop and discard button, headset mode (silent audio + Media Session), detect/save bindings in `localStorage`
   - `manifest.json` – community plugin manifest
 - `tests/` – `unittest` suite with a fake RHAPI (`fake_rhapi.py`); no RotorHazard needed
 - `docs/superpowers/` – design spec and implementation plan
@@ -39,6 +40,7 @@ Guidance for AI coding agents working on **RaceGOW Essentials**, a RotorHazard c
 - Do **not** give the Run page panel the class `plugin-panel`: RotorHazard's `rh-ui.js` `buildPanels` removes all `.plugin-panel` elements and empties `#custom-ui` on every UI rebuild. The panel is inserted as a sibling before `#custom-ui`.
 - `race.laps_replace` does not recompute lap times; `laps.recompute_lap_times` does it like the Marshal page. It also drops `invalid`, `late_lap` and `peak_rssi` for that seat (documented limitation; needs a RotorHazard change).
 - `race.stage()` returns `False` when RotorHazard refuses to start; the plugin must say so.
+- Saving a race fires `LAPS_CLEAR` before RotorHazard invalidates and rebuilds the event results (`rebuild_page_cache` runs in its own greenlet), so a refresh on `LAPS_CLEAR` still reads the old event best. The record display also refreshes on `CACHE_READY`.
 - `play` and `pause` are treated as one command (`playpause`).
 - Lap numbers assume a holeshot start (first crossing = lap 0).
 

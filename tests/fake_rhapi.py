@@ -40,9 +40,13 @@ class FakeUI:
     def __init__(self):
         self.sent = []
         self.spoken = []
+        self.broadcast = []
 
     def socket_send(self, message, data):
         self.sent.append((message, data))
+
+    def socket_broadcast(self, message, data):
+        self.broadcast.append((message, data))
 
     def message_speak(self, text):
         self.spoken.append(text)

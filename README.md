@@ -1,6 +1,6 @@
 # RaceGOW Essentials
 
-A RotorHazard plugin for the Run page. It lets a pilot control a race with the buttons of a Bluetooth headset and hear short spoken replies on their own device. It also announces new consecutive-lap records, shows a headset icon with the state of media control, and adds a Stop and discard button.
+A RotorHazard plugin for the Run page. It lets a pilot control a race with the buttons of a Bluetooth headset and hear short spoken replies on their own device. It also announces new consecutive-lap records and shows the current record below a headset icon with the state of media control, and adds a Stop and discard button.
 
 It is meant for RaceGOW tracks, where one pilot flies alone.
 
@@ -19,6 +19,7 @@ Use one event per RaceGOW track.
 ## What you see on the Run page
 
 - **Headset icon** between the timer and the race buttons: a round headphone icon with a small remote control. Red and crossed out means media control is off, green means it is on. Click it to switch. It can be hidden in the Settings (see below).
+- **Consecutive record** below the headset icon, centred, e.g. `3 laps: 45.23 s`: the same time the record callout announces (see below). It updates on all connected browsers as soon as a new record is detected, and also when laps are deleted, a race is discarded or the heat changes. When the time comes from a saved race, it links to that race on the Marshal page (in a new tab, so headset mode keeps running), with the laps of the record marked; this needs a RotorHazard version whose Marshal page accepts links (otherwise it just opens the Marshal page). It stays visible when the headset icon is hidden, and it is empty when the heat has not exactly one pilot or there is no time yet.
 - **Stop and discard** (German: Stoppen und verwerfen), a button between Save and Discard. It is active while a race is running or staging. After the same confirmation as Discard Laps it stops the race and then discards its laps. Cancelling the confirmation leaves the race running.
 - **RaceGOW Essentials panel** (collapsed by default): the checkbox **Media control: Enable** (same switch as the icon) and the **Action assignments**. Everything in this panel applies to this device only.
 
@@ -38,6 +39,7 @@ Bindings are stored per browser, not on the server.
 In the Settings page, panel **RaceGOW Essentials**:
 
 - **Announce new consecutive record** – on by default, see below.
+- **Show consecutive record on Run page** – on by default. Turn it off to hide the record below the headset icon; it takes effect right away.
 - **Show headset icon on Run page** – on by default. Turn it off to hide the icon; it takes effect when the Run page is loaded again. The checkbox in the panel on the Run page keeps working.
 
 ## Actions
