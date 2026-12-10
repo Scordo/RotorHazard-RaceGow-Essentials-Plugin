@@ -4,14 +4,17 @@ $(document).ready(function () {
 
 	var STORAGE_KEY = 'racegow_essentials.bindings';
 	var COMMANDS = ['play', 'pause', 'nexttrack', 'previoustrack', 'seekforward', 'seekbackward', 'stop'];
-	// ~1 s of silent 8 kHz 8-bit mono PCM as a WAV data URI
+	// 10 s of silent 8 kHz 8-bit mono PCM as a WAV data URI.
+	// Must stay longer than 5 s: Chrome on Android treats shorter clips as transient sounds
+	// and gives them no media session, so headset buttons never reach the page.
 	var SILENCE_URI = (function () {
-		var n = 8000, bytes = [];
+		var SAMPLE_RATE = 8000, CLIP_SECONDS = 10;
+		var n = SAMPLE_RATE * CLIP_SECONDS, bytes = [];
 		function u32(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >> 24) & 255]; }
 		function u16(v) { return [v & 255, (v >> 8) & 255]; }
 		function str(s) { return s.split('').map(function (c) { return c.charCodeAt(0); }); }
 		bytes = bytes.concat(str('RIFF'), u32(36 + n), str('WAVE'), str('fmt '), u32(16), u16(1), u16(1),
-			u32(8000), u32(8000), u16(1), u16(8), str('data'), u32(n));
+			u32(SAMPLE_RATE), u32(SAMPLE_RATE), u16(1), u16(8), str('data'), u32(n));
 		var s = '';
 		for (var i = 0; i < bytes.length; i++) { s += String.fromCharCode(bytes[i]); }
 		for (var j = 0; j < n; j++) { s += String.fromCharCode(128); }

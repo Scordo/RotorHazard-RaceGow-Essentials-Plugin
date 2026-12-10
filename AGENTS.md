@@ -41,6 +41,7 @@ Guidance for AI coding agents working on **RaceGOW Essentials**, a RotorHazard c
 - `race.laps_replace` does not recompute lap times; `laps.recompute_lap_times` does it like the Marshal page. It also drops `invalid`, `late_lap` and `peak_rssi` for that seat (documented limitation; needs a RotorHazard change).
 - `race.stage()` returns `False` when RotorHazard refuses to start; the plugin must say so.
 - Saving a race fires `LAPS_CLEAR` before RotorHazard invalidates and rebuilds the event results (`rebuild_page_cache` runs in its own greenlet), so a refresh on `LAPS_CLEAR` still reads the old event best. The record display also refreshes on `CACHE_READY`.
+- The silent clip must be longer than 5 s: Chrome treats shorter media as transient, and on Android such a page gets no media session, so headset buttons do nothing (desktop media keys still worked with a 1 s clip).
 - `play` and `pause` are treated as one command (`playpause`).
 - Lap numbers assume a holeshot start (first crossing = lap 0).
 
